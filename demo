@@ -1,0 +1,53 @@
+Part 1: Make sure the data is loaded
+Open Power BI Desktop and click Home → Get data → Text/CSV.
+Pick PowerBI_Sales_Dataset.csv and click Load. The table should be named SalesData.
+Do the same for PowerBI_Date_Dimension.csv, and name that table Calendar.
+Click the Data view icon (the table icon on the left). Check that NetSales, GrossSales, Profit and Quantity have a Σ sign next to them. If they show as text, select the column, go to Column tools → Data type, and choose Decimal number (Quantity should be Whole number).
+Part 2: Create the relationship
+Click the Model view icon (the third icon on the left).
+Drag Calendar[Date] onto SalesData[OrderDate].
+Set Many to one (*:1) and Single direction, then click OK.
+Part 3: Create the 6 measures
+Go back to Report view and click SalesData in the Data pane on the right.
+Click Home → New measure. A formula bar opens at the top.
+Type one formula, press Enter, and then repeat for each of the others:
+DAX
+NetSales = SUM ( SalesData[NetSales] )
+DAX
+GrossSales = SUM ( SalesData[GrossSales] )
+DAX
+Profit = SUM ( SalesData[Profit] )
+DAX
+ProfitMarginPct = DIVIDE ( [Profit], [NetSales] )
+DAX
+TotalOrders = DISTINCTCOUNT ( SalesData[OrderID] )
+DAX
+TotalQuantity = SUM ( SalesData[Quantity] )
+
+You should now see six calculator-icon fields under SalesData. If you don't, the cards in Part 4 will have nothing to show.
+
+Part 4: Create each card
+Click an empty spot on the canvas, so nothing is selected.
+In the Visualizations pane, click the Card icon. It's the one that shows "123".
+In the Data pane, tick the checkbox next to NetSales, the calculator-icon measure under SalesData. It should land in the Fields well of the card.
+The card should now show 71.18M or 71,181,475.
+Repeat for the other five cards, one measure per card:
+Click an empty area, add a new Card, and tick the next measure.
+Alternatively, copy and paste the first card (Ctrl+C, Ctrl+V) and swap the field in the well.
+Part 5: Format the cards
+Select a card and click the Format (paintbrush) icon.
+Under Callout value, set the Display units to None, or to Millions.
+Turn on the Title, and type a name such as Net Sales.
+For the margin card, click the measure in the Data pane and use Measure tools → Percentage, with 2 decimals.
+Part 6: Add the Year slicer
+Click an empty area and choose the Slicer icon in the Visualizations pane. It's the funnel-and-box icon.
+Tick Calendar → Year in the Data pane.
+Go to Format → Slicer settings → Options and set the style to Vertical list. Then go to Selection and set Single select to Off.
+Check your results
+Card	Both years
+Net Sales	71,181,475
+Gross Sales	78,878,000
+Profit	14,996,375
+Profit Margin	21.07%
+Total Orders	1,500
+Total Quantity	3,363
